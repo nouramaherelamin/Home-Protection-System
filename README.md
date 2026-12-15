@@ -2,7 +2,7 @@
 ### IoT-Based Home Safety Monitoring | Embedded Systems
 
 <p align="center">
-  <img src="Images/Home-Protection-System.jpg" alt="Smart Fire and Gas Leak Detection System - Physical Prototype" width="82%">
+  <img src="./Images/Home-Protection-System.jpg" alt="Smart Fire and Gas Leak Detection System - Physical Prototype" width="82%">
 </p>
 
 <p align="center">
@@ -129,9 +129,7 @@ flowchart TB
 
 The following diagram illustrates the hardware arrangement of the prototype, including the Arduino UNO, ESP32 development board, MQ-2 gas sensor, flame sensor, PIR motion sensor, LCD, buzzer, and LED.
 
-<p align="center">
-  <img src="Images/Circuit-Wiring-Diagram.webp" alt="Home Protection System circuit and wiring diagram" width="100%">
-</p>
+![Home Protection System circuit and wiring diagram](./Images/Circuit-Wiring-Diagram.webp)
 
 **Wiring verification note:** This image is included as a visual wiring reference. The Arduino source code defines MQ-2 on A0, flame sensor on A1, PIR on D4, buzzer on D8, LED on D9, and the I²C LCD on A4/A5 (address 0x27). The sketches use `Serial.begin(9600)` on both boards, but do not explicitly define a separate UART pin mapping. Verify the physical TX/RX connections and compare every wire in this illustration with the actual assembled circuit before treating it as the definitive pinout.
 
