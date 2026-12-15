@@ -221,21 +221,6 @@ This project demonstrates practical experience in:
 - Cloud-based event logging.
 - Historical sensor data visualization.
 - Remote system monitoring and configuration.
-
----
-
-## Project Information
-
-| Category | Details |
-|---|---|
-| Project Name | Home Protection System |
-| Domain | Embedded Systems & IoT |
-| Project Type | Academic Team Project |
-| Institution | Egyptian Chinese University |
-| Faculty | Computer Science and Information Systems |
-
-**Developed as a practical application of embedded systems and IoT technologies for smart home safety monitoring.**
-
 ---
 
 <p align="center">
