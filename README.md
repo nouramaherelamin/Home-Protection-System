@@ -1,229 +1,223 @@
-# 🏠 Home Protection System
-
-### Smart Home Security & Hazard Detection | Embedded Systems & IoT
+# Smart Fire & Gas Leak Detection System
+### IoT-Based Home Safety Monitoring | Embedded Systems
 
 <p align="center">
-  <img src="Images/home-protection-system.jpg" alt="Home Protection System Prototype" width="85%">
+  <img src="Images/Home-Protection-System.jpg" alt="Smart Fire and Gas Leak Detection System - Physical Prototype" width="82%">
 </p>
 
 <p align="center">
-  <strong>Embedded C++ · Arduino · ESP32/ESP8266 · IoT · Sensor Integration · SMTP</strong>
+  <strong>Arduino UNO · ESP32 · Embedded C/C++ · Sensors · Wi-Fi · Email Alerts</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/nouramaherelamin/Home-Protection-System">Repository</a>
-  &nbsp;•&nbsp;
-  <a href="https://github.com/nouramaherelamin/Home-Protection-System/issues">Issues</a>
+  <a href="https://github.com/nouramaherelamin/Home-Protection-System">GitHub Repository</a>
 </p>
 
 ---
 
-## 01. Project Overview
+## Project Overview
 
-**Home Protection System** is an embedded IoT-based home monitoring prototype designed to detect potential environmental hazards and security events.
+The **Smart Fire & Gas Leak Detection System** is an embedded systems and IoT project developed to improve home safety through continuous environmental monitoring and alerting.
 
-The system integrates multiple sensors with two microcontroller-based units to provide local alerts and remote email notifications.
+The prototype combines gas, flame, and motion sensing with an Arduino UNO and an ESP32 development board. When a monitored condition is detected, the system provides local feedback through an LCD, buzzer, and LED indicators. The ESP32 provides Wi-Fi connectivity for sending email notifications.
 
-By combining sensor acquisition, event detection, serial communication, Wi-Fi connectivity, and SMTP-based messaging, the project demonstrates the practical integration of embedded systems and IoT technologies.
+The project brings together hardware interfacing, embedded programming, sensor-based detection, microcontroller communication, and IoT connectivity in a physical home-protection prototype.
 
-## 02. System Architecture
+## The Problem
 
-The system follows a two-unit architecture:
+Fire incidents and gas leaks can cause serious harm to people and property. A safety system needs to identify potential hazards and communicate alerts promptly so that occupants can respond.
 
-- **Arduino:** Responsible for sensor acquisition, event detection, LCD updates, and local alarms.
-- **ESP32 / ESP8266:** Responsible for Wi-Fi connectivity, event identification, and remote email notifications.
+This project addresses that need with a prototype that combines multiple sensors, local warning outputs, and email-based notifications.
 
-### Architecture Diagram
+## Project Objectives
+
+- Monitor the environment using gas and flame sensors.
+- Include motion sensing as an additional home-monitoring input.
+- Process sensor readings using an Arduino UNO.
+- Provide local status and warning indicators.
+- Use an ESP32 and Wi-Fi connectivity to send email alerts.
+- Demonstrate the integration of embedded hardware and IoT communication.
+
+## System Architecture
+
+The prototype is organized into sensing, processing, local alert, and IoT notification functions.
 
 ```mermaid
 flowchart TB
-    subgraph S["SENSING LAYER"]
-        A["MQ-2 Gas Sensor"]
-        B["Flame Sensor"]
-        C["PIR Motion Sensor"]
+    subgraph INPUT["SENSING LAYER"]
+        MQ2["MQ-2 Gas Sensor"]
+        FLAME["Flame Sensor Module"]
+        PIR["PIR Motion Sensor"]
     end
 
-    subgraph AR["ARDUINO — PROCESSING UNIT"]
-        D["Sensor Data Acquisition"]
-        E["Event Detection Logic"]
-        F["16x2 LCD Display"]
-        G["Buzzer & LED Controller"]
+    subgraph CONTROL["PROCESSING — ARDUINO UNO"]
+        ACQ["Read Sensor Inputs"]
+        LOGIC["Detection & Control Logic"]
     end
 
-    subgraph COM["COMMUNICATION"]
-        H["Serial Communication<br/>9600 Baud"]
+    subgraph LOCAL["LOCAL ALERTS & DISPLAY"]
+        LCD["16×2 LCD"]
+        BUZZER["Buzzer (3V)"]
+        LED["LED Indicator"]
     end
 
-    subgraph ESP["ESP32 / ESP8266 — IoT UNIT"]
-        I["Wi-Fi Connectivity"]
-        J["Event Identification<br/>G / F / M"]
-        K["Gmail SMTP Client"]
+    subgraph IOT["IoT COMMUNICATION — ESP32"]
+        ESP["ESP32 Development Board"]
+        WIFI["Wi-Fi Connectivity"]
+        SMTP["Email Notification Service"]
     end
 
-    subgraph OUT["NOTIFICATION"]
-        L["Email Notifications"]
-        M["Configured Recipient"]
-    end
+    USER["Email Recipient"]
 
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    H --> J
-    I --> K
-    J --> K
-    K --> L
-    L --> M
+    MQ2 --> ACQ
+    FLAME --> ACQ
+    PIR --> ACQ
+    ACQ --> LOGIC
+    LOGIC --> LCD
+    LOGIC --> BUZZER
+    LOGIC --> LED
+    LOGIC --> ESP
+    ESP --> WIFI
+    WIFI --> SMTP
+    SMTP --> USER
 ```
 
-## 03. Key Features
+**Architecture summary**
 
-| Feature | Description |
-|---|---|
-| Gas Leakage Detection | Detects abnormal gas sensor readings |
-| Fire Detection | Identifies potential fire events |
-| Motion Detection | Detects unexpected movement |
-| LCD Monitoring | Displays detected events |
-| Audible Alerts | Activates the buzzer |
-| Visual Alerts | Flashes the LED indicator |
-| Wi-Fi Connectivity | Enables wireless communication |
-| Email Notifications | Sends remote alerts through Gmail SMTP |
+- **Sensing:** MQ-2, flame, and PIR modules provide environmental and motion inputs.
+- **Processing:** The Arduino UNO reads sensor inputs and applies the programmed detection logic.
+- **Local feedback:** The LCD, buzzer, and LED communicate system status and alerts.
+- **IoT notifications:** The ESP32 provides Wi-Fi connectivity for email notifications.
 
-## 04. Hardware Components
+*The diagram presents the functional architecture. Refer to the source code and circuit schematic for exact pin assignments and communication settings.*
+
+## Hardware Components
 
 | Component | Role |
 |---|---|
-| Arduino | Main processing and control |
-| ESP32 / ESP8266 | Wireless communication |
-| MQ-2 Sensor | Gas detection |
-| Flame Sensor | Fire detection |
-| PIR Sensor | Motion detection |
-| I2C LCD 16×2 | Status display |
-| Buzzer | Audible warning |
-| LED | Visual warning |
+| Arduino UNO | Main sensor-processing and control board |
+| ESP32 30-pin development board | Wi-Fi connectivity and email communication |
+| MQ-2 gas sensor | Gas detection |
+| Flame sensor module | Flame detection |
+| PIR motion sensor module | Motion detection |
+| 16×2 LCD | Local status and alert display |
+| Buzzer (3V) | Audible warning |
+| LED kit | Visual indication |
+| 840-pin breadboard | Circuit assembly and prototyping |
+| 200 mm jumper wires | Component interconnections |
 
-## 05. Technology Stack
+## Software & Technologies
 
-- **Programming Language:** Embedded C/C++
-- **Development Environment:** Arduino IDE
-- **Microcontrollers:** Arduino, ESP32 / ESP8266
-- **Communication:** Serial Communication
-- **Wireless Connectivity:** Wi-Fi
-- **Email Protocol:** SMTP
-- **Display Interface:** I2C
-- **Libraries:** LiquidCrystal_I2C, ESP Mail Client
+- **Programming:** Embedded C/C++
+- **IDE:** Arduino IDE
+- **Microcontrollers:** Arduino UNO and ESP32
+- **Sensing:** MQ-2, flame, and PIR sensor modules
+- **Connectivity:** Wi-Fi
+- **Notifications:** Email communication
+- **Display:** 16×2 LCD
 
-## 06. Detection Logic
+## How the System Works
 
-The Arduino continuously reads sensor inputs and evaluates them against configured thresholds.
+1. The sensor modules monitor the surrounding environment.
+2. The Arduino UNO reads the sensor inputs.
+3. The programmed logic evaluates the readings and identifies detected conditions.
+4. The LCD provides local status information.
+5. The buzzer and LED provide audible and visual warnings when the alert conditions are met.
+6. The ESP32 uses Wi-Fi connectivity to support email notifications.
 
-| Sensor | Detection Condition | Event |
-|---|---|---|
-| MQ-2 | Reading > 230 | Gas Leakage |
-| Flame | Reading < 300 | Fire Detection |
-| PIR | Output = HIGH | Motion Detection |
+## Circuit Schematic
 
-*Thresholds are configurable and should be calibrated against actual sensor readings.*
+The project presentation includes a circuit schematic showing the Arduino UNO, ESP32, sensor modules, LCD, and alert components.
 
-## 07. Communication Protocol
+Use the actual schematic image from the project materials here when it is added to the repository:
 
-The Arduino communicates detected events to the ESP module through serial communication at 9600 baud.
+```text
+Images/Circuit-Schematic.png
+```
 
-| Event Code | Meaning |
-|---|---|
-| G | Gas Leakage |
-| F | Fire Detection |
-| M | Motion Detection |
-
-The ESP module reads the incoming event identifier and invokes the corresponding email notification function.
-
-## 08. System Workflow
-
-1. Sensors continuously monitor the surrounding environment.
-2. Arduino acquires and processes sensor readings.
-3. The detection logic identifies abnormal conditions.
-4. The LCD displays the corresponding event.
-5. The buzzer and LED provide local warnings.
-6. An event identifier is transmitted to the ESP module.
-7. ESP processes the event and establishes the email session.
-8. An email notification is sent to the configured recipient.
-
-## 09. Repository Structure
+## Repository Structure
 
 ```text
 Home-Protection-System/
 │
-├── Arduino_Code.ino
-├── Esp_Code.ino
+├── Arduino_Code/
+├── Esp_Code/
 ├── Images/
-│   └── Home-Protection-System.jpg
+│   ├── Home-Protection-System.jpg
+│   └── Circuit-Schematic.png
 │
 └── README.md
 ```
 
-## 10. Installation & Setup
+*The folder names above reflect the current repository layout. Add the `Images` folder and the two image files to display the prototype and schematic in this README.*
 
-### Prerequisites
+## Setup & Configuration
+
+### Requirements
 
 - Arduino IDE
-- Compatible Arduino board
-- ESP32 or ESP8266 module
-- Required sensors and electronic components
-- Wi-Fi connection
-- Gmail account with an App Password
+- Arduino UNO
+- ESP32 development board
+- MQ-2 gas sensor
+- Flame sensor module
+- PIR motion sensor module
+- 16×2 LCD
+- Buzzer and LED
+- Breadboard and jumper wires
+- Wi-Fi network for email notification functionality
 
-### Configuration
+### Getting Started
 
-**Step 1 — Clone the repository**
+1. Clone the repository:
 
-```bash
-git clone https://github.com/nouramaherelamin/Home-Protection-System.git
-cd Home-Protection-System
-```
+   ```bash
+   git clone https://github.com/nouramaherelamin/Home-Protection-System.git
+   ```
 
-**Step 2 — Configure Arduino**
+2. Open the Arduino and ESP32 sketches in Arduino IDE.
+3. Select the correct board for each sketch.
+4. Review the circuit schematic and source code for the required wiring and configuration.
+5. Configure the Wi-Fi and email settings in the ESP32 sketch.
+6. Upload the corresponding sketches to the Arduino UNO and ESP32.
+7. Test the sensors and verify the local indicators and email notification flow.
 
-1. Open `Arduino_Code.ino`.
-2. Install the `LiquidCrystal_I2C` library.
-3. Configure the hardware connections.
-4. Upload the firmware to the Arduino board.
+**Security:** Do not commit Wi-Fi passwords, email credentials, or other secrets to a public repository. Use placeholders in shared code.
 
-**Step 3 — Configure ESP**
+## Engineering Skills Demonstrated
 
-1. Open `Esp_Code.ino`.
-2. Install the `ESP Mail Client` library.
-3. Configure the Wi-Fi credentials.
-4. Configure the sender email and Gmail App Password.
-5. Set the recipient email address.
-6. Select the appropriate ESP board and upload the firmware.
+- Embedded C/C++ programming
+- Microcontroller interfacing
+- Sensor integration and data acquisition
+- Detection logic and threshold-based monitoring
+- LCD and output-device control
+- Arduino-to-ESP32 system integration
+- Wi-Fi-enabled IoT communication
+- Hardware prototyping and circuit assembly
 
-**Important:** Never publish real Wi-Fi credentials or email passwords in a public repository.
+## Future Work
 
-## 11. Engineering Highlights
+The project presentation identifies the following possible extensions. These are proposed improvements, not claims about the current implementation:
 
-This project demonstrates practical experience in:
+- Explore AI and machine-learning techniques.
+- Investigate edge computing and computer vision.
+- Add further gas-sensing capabilities, such as an MQ-135 sensor.
+- Explore integration with smart assistants for voice alerts.
+- Investigate fail-safe design and redundant components.
 
-- Embedded programming and microcontroller integration.
-- Multi-sensor data acquisition.
-- Threshold-based event detection.
-- Serial communication between processing units.
-- IoT connectivity and wireless networking.
-- SMTP-based email notification integration.
-- Hardware-software system integration.
+## Project Information
 
-## 12. Future Development
+| Item | Details |
+|---|---|
+| Project | Smart Fire & Gas Leak Detection System |
+| Repository | Home Protection System |
+| Project Area | Embedded Systems & IoT |
+| Project Type | Academic Team Project |
+| Institution | Egyptian Chinese University (ECU) |
+| Faculty | Computer Science and Information Systems |
 
-- Web-based monitoring dashboard.
-- Mobile application integration.
-- Cloud-based event logging.
-- Historical sensor data visualization.
-- Remote system monitoring and configuration.
 ---
 
 <p align="center">
-  <strong>Home Protection System</strong><br>
-  <sub>Connecting Sensors, Embedded Intelligence & Remote Notifications.</sub>
+  <strong>Smart Fire & Gas Leak Detection System</strong><br>
+  <sub>Embedded sensing. Local alerts. IoT-enabled notifications.</sub>
 </p>
