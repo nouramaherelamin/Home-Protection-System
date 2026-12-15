@@ -3,7 +3,7 @@
 ### Smart Home Security & Hazard Detection | Embedded Systems & IoT
 
 <p align="center">
-  <img src="Images/Home-Protection-System.jpg" alt="Home Protection System Prototype" width="85%">
+  <img src="Images/home-protection-system.jpg" alt="Home Protection System Prototype" width="85%">
 </p>
 
 <p align="center">
