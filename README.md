@@ -125,15 +125,15 @@ flowchart TB
 5. The buzzer and LED provide audible and visual warnings when the alert conditions are met.
 6. The ESP32 uses Wi-Fi connectivity to support email notifications.
 
-## Circuit Schematic
+## Circuit & Wiring Diagram
 
-The project presentation includes a circuit schematic showing the Arduino UNO, ESP32, sensor modules, LCD, and alert components.
+The following diagram illustrates the hardware arrangement of the prototype, including the Arduino UNO, ESP32 development board, MQ-2 gas sensor, flame sensor, PIR motion sensor, LCD, buzzer, and LED.
 
-Use the actual schematic image from the project materials here when it is added to the repository:
+<p align="center">
+  <img src="Images/Circuit-Wiring-Diagram.webp" alt="Home Protection System circuit and wiring diagram" width="100%">
+</p>
 
-```text
-Images/Circuit-Schematic.png
-```
+**Wiring verification note:** This image is included as a visual wiring reference. The Arduino source code defines MQ-2 on A0, flame sensor on A1, PIR on D4, buzzer on D8, LED on D9, and the I²C LCD on A4/A5 (address 0x27). The sketches use `Serial.begin(9600)` on both boards, but do not explicitly define a separate UART pin mapping. Verify the physical TX/RX connections and compare every wire in this illustration with the actual assembled circuit before treating it as the definitive pinout.
 
 ## Repository Structure
 
@@ -144,7 +144,7 @@ Home-Protection-System/
 ├── Esp_Code/
 ├── Images/
 │   ├── Home-Protection-System.jpg
-│   └── Circuit-Schematic.png
+│   └── Circuit-Wiring-Diagram.webp
 │
 └── README.md
 ```
